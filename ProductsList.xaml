@@ -1,0 +1,80 @@
+﻿<Window x:Class="WpfApp1.ProductsList"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp1"
+        mc:Ignorable="d"
+        Title="Список продуктов" Height="450" Width="800" Icon="/Resources/Icon.ico" WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <ResourceDictionary Source="/DirectoryResources.xaml"/>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"></RowDefinition>
+            <RowDefinition></RowDefinition>
+        </Grid.RowDefinitions>
+        <WrapPanel Orientation="Horizontal" Margin="10" Grid.Row="0">
+            <Button Background="#7FFF00" Name="backToLogin" Width="70" Height="20" Margin="0,0,0,0" Content="Выход" Click="backToLogin_Click"></Button>
+            <TextBox Name="searchText" Width="200" Height="20" Margin="10,0,0,0" TextChanged="searchText_TextChanged"></TextBox>
+            <Button Content="Возрст." Margin="10,0,0,0" Name="orderBy" Click="orderBy_Click"></Button>
+            <Button Content="Убыв." Margin="10,0,0,0" Name="orderABSD" Click="orderABSD_Click"></Button>
+            <ComboBox Name="suppliersСombo" Margin="10,0,0,0" Width="100" SelectionChanged="suppliersСombo_SelectionChanged"></ComboBox>
+            <Button Name="addOrEditProduct" Content="Добавить" Margin="10,0,100,0" Click="addOrEditProduct_Click"></Button>
+            <Label Content="" Name="fioUser" HorizontalAlignment="Right" ></Label>
+        </WrapPanel>
+        <ListBox Name="listProducts" Margin="10" Grid.Row="1" BorderBrush="Black" Width="750" d:ItemsSource="{d:SampleData ItemCount=5}" SelectionChanged="listProducts_SelectionChanged">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Grid Background="{Binding BackGrid}" Width="700">
+                        <WrapPanel Orientation="Horizontal">
+                            <Image Source="{Binding Photo}" Width="100" Height="100"></Image>
+                            <Border BorderBrush="Black" BorderThickness="1" Margin="30,0,0,0">
+                                <WrapPanel Orientation="Vertical" Margin="30,0,0,0">
+                            <WrapPanel Orientation="Horizontal" Width="450">
+                                <TextBlock Text="{Binding Category}" FontWeight="Bold"></TextBlock>
+                                <TextBlock Text=" | " FontWeight="Bold"></TextBlock>
+                                <TextBlock Text="{Binding NameProduct}" FontWeight="Bold"></TextBlock>
+                            </WrapPanel>
+                            <WrapPanel Orientation="Horizontal">
+                                <TextBlock Text="Описание: "></TextBlock>
+                                <TextBlock Text="{Binding Description}" TextWrapping="Wrap"></TextBlock>
+                            </WrapPanel>
+                            <WrapPanel Orientation="Horizontal">
+                                <TextBlock Text="Производитель: "></TextBlock>
+                                <TextBlock Text="{Binding Manufacturer}" TextWrapping="Wrap"></TextBlock>
+                            </WrapPanel>
+                            <WrapPanel Orientation="Horizontal">
+                                <TextBlock Text="Поставщик: "></TextBlock>
+                                <TextBlock Text="{Binding Suppliers}" TextWrapping="Wrap"></TextBlock>
+                            </WrapPanel>
+                            <WrapPanel Orientation="Horizontal">
+                                <TextBlock Text="Цена: "></TextBlock>
+                                <TextBlock Text="{Binding priceProduct}" Foreground="{Binding foregrountPrice}" TextDecorations="{Binding decoration}" TextWrapping="Wrap"></TextBlock>
+                                <TextBlock Text=" "></TextBlock>
+                                    <TextBlock Text="{Binding priceDiscount}" Visibility="{Binding hiddenDiscountPrice}"></TextBlock>
+                                
+                            </WrapPanel>
+                            <WrapPanel Orientation="Horizontal">
+                                <TextBlock Text="Единица измерения: " ></TextBlock>
+                                <TextBlock Text="{Binding Unit}" TextWrapping="Wrap"></TextBlock>
+                            </WrapPanel>
+                            <WrapPanel Orientation="Horizontal">
+                                <TextBlock Text="Количество на складе: "></TextBlock>
+                                <TextBlock Text="{Binding CountInWarehouse}" TextWrapping="Wrap"></TextBlock>
+                            </WrapPanel>
+                        </WrapPanel>
+                        </Border>
+                            <Border BorderBrush="Black" BorderThickness="1" Margin="10,0,0,0" Width="70">
+                                <WrapPanel  Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Discount}" Margin="10" HorizontalAlignment="Center" VerticalAlignment="Center"></TextBlock>
+                                    <TextBlock Text="%" HorizontalAlignment="Center" VerticalAlignment="Center"></TextBlock>
+                                </WrapPanel>
+                            </Border>
+                        </WrapPanel>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+</Window>
